@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment / secrets (keep example file)
+.env*
+!.env.example
+
+# Vercel project link
+.vercel/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
