@@ -11,7 +11,7 @@ import { getOrCreateCompanySettings } from "./settings.service.js";
 
 function generateEmployeeCode(): string {
   const rand = crypto.randomInt(1000, 9999);
-  return `SW-${rand}`;
+  return `AP-${rand}`;
 }
 
 async function generateUniqueEmployeeCode(): Promise<string> {
@@ -20,7 +20,7 @@ async function generateUniqueEmployeeCode(): Promise<string> {
     const exists = await EmployeeModel.exists({ employeeCode: candidate });
     if (!exists) return candidate;
   }
-  return `SW-${Date.now().toString().slice(-6)}`;
+  return `AP-${Date.now().toString().slice(-6)}`;
 }
 
 export async function createEmployeeWithAccount(

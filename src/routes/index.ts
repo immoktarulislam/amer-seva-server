@@ -21,7 +21,7 @@ const apiRouter = Router();
 apiRouter.get("/health", (_req, res) => {
   res.json({
     success: true,
-    service: "amer-porichoi HRMS API",
+    service: "amer-porichoi Embroidery HRMS API",
     timestamp: new Date().toISOString(),
   });
 });
