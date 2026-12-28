@@ -11,6 +11,7 @@ import type { UserRole } from "../models/user.model.js";
 import { ApiError } from "../utils/api-error.js";
 import {
   formatDateInTimeZone,
+  getDayOfWeekFromDateString,
   getMinutesOfDayInTimeZone,
   parseHHMMToMinutes,
 } from "../utils/date-time.js";
@@ -79,6 +80,14 @@ export async function syncOvertimeFromAttendance(
   );
 }
 
+export const SATURDAY_MIN_WORK_MINUTES = 6 * 60;
+export const SATURDAY_MAX_STANDARD_MINUTES = 7 * 60;
+
+function isSaturdayInTimeZone(date: Date, timeZone: string): boolean {
+  const dateStr = formatDateInTimeZone(date, timeZone);
+  return getDayOfWeekFromDateString(dateStr) === 6;
+}
+
 export function computeAttendanceMetrics(params: {
   checkInTime: Date;
   checkOutTime?: Date;
@@ -100,13 +109,14 @@ export function computeAttendanceMetrics(params: {
     minOvertimeMinutes,
   } = params;
 
+  const isSaturday = isSaturdayInTimeZone(checkInTime, timeZone);
   const shiftStart = parseHHMMToMinutes(employee.shift.startTime);
   const shiftEnd = parseHHMMToMinutes(employee.shift.endTime);
   const checkInMinutes = getMinutesOfDayInTimeZone(checkInTime, timeZone);
 
   const rawLate = Math.max(0, checkInMinutes - shiftStart);
-  const isLate = rawLate > gracePeriodMinutes;
-  const lateMinutes = isLate ? rawLate : 0;
+  let isLate = rawLate > gracePeriodMinutes;
+  let lateMinutes = isLate ? rawLate : 0;
 
   if (!checkOutTime) {
     return {
@@ -125,11 +135,27 @@ export function computeAttendanceMetrics(params: {
   );
 
   const checkOutMinutes = getMinutesOfDayInTimeZone(checkOutTime, timeZone);
-  const earlyDepartureMinutes = Math.max(0, shiftEnd - checkOutMinutes);
 
-  const standardMinutes = Math.round(
-    (employee.shift.workingHoursPerDay || 8) * 60
-  );
+  if (isSaturday) {
+    // Saturday duty is 6-7 hours; working less than 6 hours is marked late.
+    const shortfallMinutes = Math.max(
+      0,
+      SATURDAY_MIN_WORK_MINUTES - totalWorkingMinutes
+    );
+    if (shortfallMinutes > 0) {
+      isLate = true;
+      lateMinutes = Math.max(lateMinutes, shortfallMinutes);
+    }
+  }
+
+  const expectedShiftEnd = isSaturday
+    ? Math.min(shiftEnd, shiftStart + SATURDAY_MIN_WORK_MINUTES)
+    : shiftEnd;
+  const earlyDepartureMinutes = Math.max(0, expectedShiftEnd - checkOutMinutes);
+
+  const standardMinutes = isSaturday
+    ? SATURDAY_MAX_STANDARD_MINUTES
+    : Math.round((employee.shift.workingHoursPerDay || 8) * 60);
   const rawOvertime = Math.max(0, totalWorkingMinutes - standardMinutes);
   const overtimeMinutes =
     overtimeEnabled && rawOvertime >= minOvertimeMinutes ? rawOvertime : 0;
@@ -249,6 +275,8 @@ export async function performCheckOut(
     record.checkOutLocation = { ...input.location, consentVerified: true };
   }
   record.totalWorkingMinutes = metrics.totalWorkingMinutes;
+  record.lateMinutes = metrics.lateMinutes;
+  record.isLate = metrics.isLate;
   record.earlyDepartureMinutes = metrics.earlyDepartureMinutes;
   record.overtimeMinutes = metrics.overtimeMinutes;
   record.status = metrics.status;

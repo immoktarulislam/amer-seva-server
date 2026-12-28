@@ -1,6 +1,6 @@
 /**
  * Timezone-safe date and shift-minute utilities.
- * Uses IANA timezone identifiers (e.g. "Asia/Dhaka", "America/New_York").
+ * Uses IANA timezone identifiers (e.g. "Asia/Kolkata", "America/New_York").
  */
 
 export function formatDateInTimeZone(date: Date, timeZone: string): string {

@@ -20,9 +20,9 @@ const MAX_RETURNED_ERRORS = 100;
 
 export const BIOMETRIC_TEMPLATE_CSV = [
   "biometricId,date,time,punchType",
-  "BIO-1001,2026-12-01,09:02,IN",
+  "BIO-1001,2026-12-01,10:02,IN",
   "BIO-1001,2026-12-01,18:10,OUT",
-  "BIO-1003,2026-12-01,09:35,IN",
+  "BIO-1003,2026-12-01,10:35,IN",
   "BIO-1003,2026-12-01,19:15,OUT",
 ].join("\n");
 

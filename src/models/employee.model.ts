@@ -85,13 +85,13 @@ const employeeSchema = new Schema<IEmployee>(
     },
     shift: {
       name: { type: String, default: "General Shift" },
-      startTime: { type: String, default: "09:00" },
+      startTime: { type: String, default: "10:00" },
       endTime: { type: String, default: "18:00" },
       workingHoursPerDay: { type: Number, default: 8, min: 1, max: 24 },
     },
     weeklyOffDays: {
       type: [Number],
-      default: [0, 6],
+      default: [0],
       validate: {
         validator: (days: number[]) =>
           days.every((d) => Number.isInteger(d) && d >= 0 && d <= 6),

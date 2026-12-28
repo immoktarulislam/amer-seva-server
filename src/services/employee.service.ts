@@ -9,6 +9,32 @@ import { buildPaginationMeta, parsePagination } from "../utils/pagination.js";
 import { recordAuditLog } from "./audit-log.service.js";
 import { getOrCreateCompanySettings } from "./settings.service.js";
 
+export const DESIGNER_SHIFT = {
+  name: "Designer Shift",
+  startTime: "11:00",
+  endTime: "19:00",
+  workingHoursPerDay: 8,
+} as const;
+
+export function resolveDefaultShift(
+  designation: string,
+  defaultShift: {
+    startTime: string;
+    endTime: string;
+    workingHoursPerDay: number;
+  }
+) {
+  if (/designer/i.test(designation)) {
+    return { ...DESIGNER_SHIFT };
+  }
+  return {
+    name: "General Shift",
+    startTime: defaultShift.startTime,
+    endTime: defaultShift.endTime,
+    workingHoursPerDay: defaultShift.workingHoursPerDay,
+  };
+}
+
 function generateEmployeeCode(): string {
   const rand = crypto.randomInt(1000, 9999);
   return `AP-${rand}`;
@@ -123,12 +149,9 @@ export async function createEmployeeWithAccount(
     departmentId: department._id,
     joiningDate: payload.joiningDate,
     employmentStatus: payload.employmentStatus,
-    shift: payload.shift ?? {
-      name: "General Shift",
-      startTime: settings.defaultShift.startTime,
-      endTime: settings.defaultShift.endTime,
-      workingHoursPerDay: settings.defaultShift.workingHoursPerDay,
-    },
+    shift:
+      payload.shift ??
+      resolveDefaultShift(payload.designation, settings.defaultShift),
     weeklyOffDays: payload.weeklyOffDays ?? settings.defaultShift.weeklyOffDays,
   });
 

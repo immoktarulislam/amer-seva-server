@@ -66,7 +66,7 @@ export const createEmployeeSchema = z.object({
     .optional(),
   weeklyOffDays: z
     .array(z.coerce.number().int().min(0).max(6))
-    .default([0, 6]),
+    .optional(),
   basicMonthlySalary: z.coerce.number().min(0).default(0),
   allowances: z
     .array(

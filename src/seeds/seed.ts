@@ -14,10 +14,16 @@ import {
   SalaryStructureModel,
   UserModel,
 } from "../models/index.js";
+import { computeAttendanceMetrics } from "../services/attendance.service.js";
 import { createEmployeeWithAccount } from "../services/employee.service.js";
 import { generateMonthlyPayroll } from "../services/payroll.service.js";
 import { getOrCreateCompanySettings } from "../services/settings.service.js";
-import { formatDateInTimeZone } from "../utils/date-time.js";
+import {
+  formatDateInTimeZone,
+  getDayOfWeekFromDateString,
+  parseHHMMToMinutes,
+  zonedDateTimeToUtc,
+} from "../utils/date-time.js";
 
 async function runSeed() {
   await connectDatabase();
@@ -25,12 +31,17 @@ async function runSeed() {
   const settings = await getOrCreateCompanySettings();
 
   settings.companyName = "amer-porichoi";
-  settings.currency = "BDT";
-  settings.location.address = "House 12, Road 5, Dhanmondi";
-  settings.location.city = "Dhaka";
-  settings.location.country = "Bangladesh";
-  settings.location.latitude = 23.7461;
-  settings.location.longitude = 90.3742;
+  settings.timezone = "Asia/Kolkata";
+  settings.currency = "INR";
+  settings.location.address = "Kolkata, West Bengal";
+  settings.location.city = "Kolkata";
+  settings.location.country = "India";
+  settings.location.latitude = 22.5726;
+  settings.location.longitude = 88.3639;
+  settings.defaultShift.startTime = "10:00";
+  settings.defaultShift.endTime = "18:00";
+  settings.defaultShift.workingHoursPerDay = 8;
+  settings.defaultShift.weeklyOffDays = [0];
   settings.payrollPolicy.latePenaltyAmount = 200;
   await settings.save();
 
@@ -59,7 +70,7 @@ async function runSeed() {
   ]);
 
   console.log("[Seed] Creating embroidery studio departments...");
-  const [mgmtDept, khakaDept, embDept, fashionDept, hrDept] =
+  const [mgmtDept, khakaDept, embDept, prodDept, fashionDept, hrDept] =
     await DepartmentModel.insertMany([
     {
       name: "Management",
@@ -75,6 +86,11 @@ async function runSeed() {
       name: "Embroidery Production",
       code: "EMB",
       description: "Hand & machine embroidery production floor",
+    },
+    {
+      name: "Production Management",
+      code: "PROD",
+      description: "Embroidery processors & production coordination",
     },
     {
       name: "Fashion Design & Merchandising",
@@ -103,8 +119,8 @@ async function runSeed() {
     biometricId: "BIO-1001",
     fullName: "Aarav Rahman",
     email: "admin@smartworkforce.io",
-    phone: "+880-1711-000101",
-    address: { city: "Dhaka", country: "Bangladesh" },
+    phone: "+91-98300-000101",
+    address: { city: "Kolkata", state: "West Bengal", country: "India" },
     designation: "Founder & Managing Director",
     departmentId: mgmtDept!._id,
     joiningDate: new Date("2024-01-15"),
@@ -125,10 +141,10 @@ async function runSeed() {
     allowances: [{ title: "Executive Housing", amount: 15000 }],
     fixedDeductions: [{ title: "Income Tax", amount: 8000 }],
     bankInfo: {
-      bankName: "City Bank",
+      bankName: "HDFC Bank",
       accountHolderName: "Aarav Rahman",
       accountNumber: "100234890123",
-      routingOrIfsc: "CITY002",
+      routingOrIfsc: "HDFC0000123",
       paymentMethod: "BANK_TRANSFER",
     },
     isActive: true,
@@ -146,8 +162,8 @@ async function runSeed() {
       email: "hr@smartworkforce.io",
       password: "HrAdmin@12345",
       role: "HR_ADMIN",
-      phone: "+880-1711-000102",
-      address: { city: "Dhaka", country: "Bangladesh" },
+      phone: "+91-98300-000102",
+      address: { city: "Kolkata", state: "West Bengal", country: "India" },
       designation: "HR & Admin Manager",
       departmentId: hrDept!._id.toString(),
       joiningDate: new Date("2024-03-01"),
@@ -155,10 +171,10 @@ async function runSeed() {
       basicMonthlySalary: 65000,
       allowances: [{ title: "Medical Allowance", amount: 4000 }],
       bankInfo: {
-        bankName: "City Bank",
+        bankName: "HDFC Bank",
         accountHolderName: "Nadia Karim",
         accountNumber: "220198445511",
-        routingOrIfsc: "CITY002",
+        routingOrIfsc: "HDFC0000123",
         paymentMethod: "BANK_TRANSFER",
       },
     },
@@ -172,7 +188,7 @@ async function runSeed() {
       email: "kutub@smartworkforce.io",
       employeeCode: "AP-1003",
       biometricId: "BIO-1003",
-      phone: "+880-1711-000103",
+      phone: "+91-98300-000103",
       joiningDate: "2024-07-01",
       basicMonthlySalary: 45000,
       accountNumber: "220198445513",
@@ -182,7 +198,7 @@ async function runSeed() {
       email: "amit@smartworkforce.io",
       employeeCode: "AP-1004",
       biometricId: "BIO-1004",
-      phone: "+880-1711-000104",
+      phone: "+91-98300-000104",
       joiningDate: "2024-09-15",
       basicMonthlySalary: 42000,
       accountNumber: "220198445514",
@@ -192,7 +208,7 @@ async function runSeed() {
       email: "hanif@smartworkforce.io",
       employeeCode: "AP-1005",
       biometricId: "BIO-1005",
-      phone: "+880-1711-000105",
+      phone: "+91-98300-000105",
       joiningDate: "2025-01-10",
       basicMonthlySalary: 40000,
       accountNumber: "220198445515",
@@ -202,7 +218,7 @@ async function runSeed() {
       email: "akram@smartworkforce.io",
       employeeCode: "AP-1006",
       biometricId: "BIO-1006",
-      phone: "+880-1711-000106",
+      phone: "+91-98300-000106",
       joiningDate: "2025-04-01",
       basicMonthlySalary: 38000,
       accountNumber: "220198445516",
@@ -212,7 +228,7 @@ async function runSeed() {
       email: "asgar@smartworkforce.io",
       employeeCode: "AP-1007",
       biometricId: "BIO-1007",
-      phone: "+880-1711-000107",
+      phone: "+91-98300-000107",
       joiningDate: "2025-07-15",
       basicMonthlySalary: 35000,
       accountNumber: "220198445517",
@@ -222,7 +238,7 @@ async function runSeed() {
       email: "sajahan@smartworkforce.io",
       employeeCode: "AP-1008",
       biometricId: "BIO-1008",
-      phone: "+880-1711-000108",
+      phone: "+91-98300-000108",
       joiningDate: "2025-10-01",
       basicMonthlySalary: 32000,
       accountNumber: "220198445518",
@@ -240,7 +256,7 @@ async function runSeed() {
         password: "Employee@12345",
         role: "EMPLOYEE",
         phone: artist.phone,
-        address: { city: "Dhaka", country: "Bangladesh" },
+        address: { city: "Kolkata", state: "West Bengal", country: "India" },
         designation: "Sketcher / Khaka Artist",
         departmentId: khakaDept!._id.toString(),
         joiningDate: new Date(artist.joiningDate),
@@ -248,10 +264,10 @@ async function runSeed() {
         basicMonthlySalary: artist.basicMonthlySalary,
         allowances: [{ title: "Art Materials Allowance", amount: 2000 }],
         bankInfo: {
-          bankName: "BRAC Bank",
+          bankName: "HDFC Bank",
           accountHolderName: artist.fullName,
           accountNumber: artist.accountNumber,
-          routingOrIfsc: "BRAC012",
+          routingOrIfsc: "HDFC0000123",
           paymentMethod: "BANK_TRANSFER",
         },
       },
@@ -267,7 +283,7 @@ async function runSeed() {
       email: "moktarul@smartworkforce.io",
       employeeCode: "AP-1009",
       biometricId: "BIO-1009",
-      phone: "+880-1711-000109",
+      phone: "+91-98300-000109",
       joiningDate: "2024-05-01",
       basicMonthlySalary: 45000,
       accountNumber: "220198445519",
@@ -277,7 +293,7 @@ async function runSeed() {
       email: "sazid@smartworkforce.io",
       employeeCode: "AP-1010",
       biometricId: "BIO-1010",
-      phone: "+880-1711-000110",
+      phone: "+91-98300-000110",
       joiningDate: "2024-06-15",
       basicMonthlySalary: 42000,
       accountNumber: "220198445520",
@@ -287,7 +303,7 @@ async function runSeed() {
       email: "joshim@smartworkforce.io",
       employeeCode: "AP-1011",
       biometricId: "BIO-1011",
-      phone: "+880-1711-000111",
+      phone: "+91-98300-000111",
       joiningDate: "2024-08-01",
       basicMonthlySalary: 40000,
       accountNumber: "220198445521",
@@ -297,7 +313,7 @@ async function runSeed() {
       email: "viky@smartworkforce.io",
       employeeCode: "AP-1012",
       biometricId: "BIO-1012",
-      phone: "+880-1711-000112",
+      phone: "+91-98300-000112",
       joiningDate: "2024-10-15",
       basicMonthlySalary: 38000,
       accountNumber: "220198445522",
@@ -307,7 +323,7 @@ async function runSeed() {
       email: "srikant@smartworkforce.io",
       employeeCode: "AP-1013",
       biometricId: "BIO-1013",
-      phone: "+880-1711-000113",
+      phone: "+91-98300-000113",
       joiningDate: "2025-01-01",
       basicMonthlySalary: 37000,
       accountNumber: "220198445523",
@@ -317,7 +333,7 @@ async function runSeed() {
       email: "nadeem@smartworkforce.io",
       employeeCode: "AP-1014",
       biometricId: "BIO-1014",
-      phone: "+880-1711-000114",
+      phone: "+91-98300-000114",
       joiningDate: "2025-03-15",
       basicMonthlySalary: 36000,
       accountNumber: "220198445524",
@@ -327,7 +343,7 @@ async function runSeed() {
       email: "makibur@smartworkforce.io",
       employeeCode: "AP-1015",
       biometricId: "BIO-1015",
-      phone: "+880-1711-000115",
+      phone: "+91-98300-000115",
       joiningDate: "2025-05-01",
       basicMonthlySalary: 35000,
       accountNumber: "220198445525",
@@ -337,7 +353,7 @@ async function runSeed() {
       email: "rizwan@smartworkforce.io",
       employeeCode: "AP-1016",
       biometricId: "BIO-1016",
-      phone: "+880-1711-000116",
+      phone: "+91-98300-000116",
       joiningDate: "2025-07-01",
       basicMonthlySalary: 34000,
       accountNumber: "220198445526",
@@ -347,7 +363,7 @@ async function runSeed() {
       email: "biswajit@smartworkforce.io",
       employeeCode: "AP-1017",
       biometricId: "BIO-1017",
-      phone: "+880-1711-000117",
+      phone: "+91-98300-000117",
       joiningDate: "2025-09-01",
       basicMonthlySalary: 33000,
       accountNumber: "220198445527",
@@ -357,7 +373,7 @@ async function runSeed() {
       email: "ratan@smartworkforce.io",
       employeeCode: "AP-1018",
       biometricId: "BIO-1018",
-      phone: "+880-1711-000118",
+      phone: "+91-98300-000118",
       joiningDate: "2025-11-01",
       basicMonthlySalary: 32000,
       accountNumber: "220198445528",
@@ -375,7 +391,7 @@ async function runSeed() {
         password: "Employee@12345",
         role: "EMPLOYEE",
         phone: digitizer.phone,
-        address: { city: "Dhaka", country: "Bangladesh" },
+        address: { city: "Kolkata", state: "West Bengal", country: "India" },
         designation: "Embroidery Digitizer",
         departmentId: embDept!._id.toString(),
         joiningDate: new Date(digitizer.joiningDate),
@@ -383,10 +399,10 @@ async function runSeed() {
         basicMonthlySalary: digitizer.basicMonthlySalary,
         allowances: [{ title: "Production Allowance", amount: 2000 }],
         bankInfo: {
-          bankName: "BRAC Bank",
+          bankName: "HDFC Bank",
           accountHolderName: digitizer.fullName,
           accountNumber: digitizer.accountNumber,
-          routingOrIfsc: "BRAC012",
+          routingOrIfsc: "HDFC0000123",
           paymentMethod: "BANK_TRANSFER",
         },
       },
@@ -402,7 +418,7 @@ async function runSeed() {
       email: "saikat@smartworkforce.io",
       employeeCode: "AP-1019",
       biometricId: "BIO-1019",
-      phone: "+880-1711-000119",
+      phone: "+91-98300-000119",
       joiningDate: "2024-04-01",
       basicMonthlySalary: 85000,
       accountNumber: "220198445529",
@@ -412,7 +428,7 @@ async function runSeed() {
       email: "puja@smartworkforce.io",
       employeeCode: "AP-1020",
       biometricId: "BIO-1020",
-      phone: "+880-1711-000120",
+      phone: "+91-98300-000120",
       joiningDate: "2024-07-01",
       basicMonthlySalary: 80000,
       accountNumber: "220198445530",
@@ -422,7 +438,7 @@ async function runSeed() {
       email: "rekha@smartworkforce.io",
       employeeCode: "AP-1021",
       biometricId: "BIO-1021",
-      phone: "+880-1711-000121",
+      phone: "+91-98300-000121",
       joiningDate: "2024-11-01",
       basicMonthlySalary: 78000,
       accountNumber: "220198445531",
@@ -432,7 +448,7 @@ async function runSeed() {
       email: "bhavika@smartworkforce.io",
       employeeCode: "AP-1022",
       biometricId: "BIO-1022",
-      phone: "+880-1711-000122",
+      phone: "+91-98300-000122",
       joiningDate: "2025-02-15",
       basicMonthlySalary: 75000,
       accountNumber: "220198445532",
@@ -442,7 +458,7 @@ async function runSeed() {
       email: "suvaam@smartworkforce.io",
       employeeCode: "AP-1023",
       biometricId: "BIO-1023",
-      phone: "+880-1711-000123",
+      phone: "+91-98300-000123",
       joiningDate: "2025-06-01",
       basicMonthlySalary: 72000,
       accountNumber: "220198445533",
@@ -460,7 +476,7 @@ async function runSeed() {
         password: "Employee@12345",
         role: "EMPLOYEE",
         phone: designer.phone,
-        address: { city: "Dhaka", country: "Bangladesh" },
+        address: { city: "Kolkata", state: "West Bengal", country: "India" },
         designation: "Fashion Designer",
         departmentId: fashionDept!._id.toString(),
         joiningDate: new Date(designer.joiningDate),
@@ -468,16 +484,65 @@ async function runSeed() {
         basicMonthlySalary: designer.basicMonthlySalary,
         allowances: [{ title: "Design Materials Allowance", amount: 3000 }],
         bankInfo: {
-          bankName: "BRAC Bank",
+          bankName: "HDFC Bank",
           accountHolderName: designer.fullName,
           accountNumber: designer.accountNumber,
-          routingOrIfsc: "BRAC012",
+          routingOrIfsc: "HDFC0000123",
           paymentMethod: "BANK_TRANSFER",
         },
       },
       actor
     );
     designers.push(created);
+  }
+
+  console.log("[Seed] Creating processors / production management team...");
+  const processorSeeds = [
+    { fullName: "Sabir", code: "AP-1024", bio: "BIO-1024", salary: 24000, joiningDate: "2025-08-01", accountNumber: "220198445534" },
+    { fullName: "Kabir", code: "AP-1025", bio: "BIO-1025", salary: 23500, joiningDate: "2025-08-15", accountNumber: "220198445535" },
+    { fullName: "Rabi", code: "AP-1026", bio: "BIO-1026", salary: 23000, joiningDate: "2025-09-01", accountNumber: "220198445536" },
+    { fullName: "Manna", code: "AP-1027", bio: "BIO-1027", salary: 22500, joiningDate: "2025-09-15", accountNumber: "220198445537" },
+    { fullName: "Abir", code: "AP-1028", bio: "BIO-1028", salary: 22000, joiningDate: "2025-10-01", accountNumber: "220198445538" },
+    { fullName: "Khalil", code: "AP-1029", bio: "BIO-1029", salary: 21500, joiningDate: "2025-10-15", accountNumber: "220198445539" },
+    { fullName: "Soumen", code: "AP-1030", bio: "BIO-1030", salary: 21000, joiningDate: "2025-11-01", accountNumber: "220198445540" },
+    { fullName: "Nadia", code: "AP-1031", bio: "BIO-1031", salary: 20500, joiningDate: "2025-11-15", accountNumber: "220198445541" },
+    { fullName: "Sabira", code: "AP-1032", bio: "BIO-1032", salary: 20000, joiningDate: "2025-12-01", accountNumber: "220198445542" },
+    { fullName: "Rajibul", code: "AP-1033", bio: "BIO-1033", salary: 19500, joiningDate: "2025-12-15", accountNumber: "220198445543" },
+    { fullName: "Akib", code: "AP-1034", bio: "BIO-1034", salary: 19000, joiningDate: "2026-01-01", accountNumber: "220198445544" },
+    { fullName: "Pinki", code: "AP-1035", bio: "BIO-1035", salary: 18500, joiningDate: "2026-01-15", accountNumber: "220198445545" },
+    { fullName: "Titi", code: "AP-1036", bio: "BIO-1036", salary: 18000, joiningDate: "2026-02-01", accountNumber: "220198445546" },
+  ];
+
+  const processors: Array<Awaited<ReturnType<typeof createEmployeeWithAccount>>> = [];
+  for (const [index, processor] of processorSeeds.entries()) {
+    const emailLocal = processor.fullName.toLowerCase();
+    const created = await createEmployeeWithAccount(
+      {
+        employeeCode: processor.code,
+        biometricId: processor.bio,
+        fullName: processor.fullName,
+        email: `${emailLocal}@smartworkforce.io`,
+        password: "Employee@12345",
+        role: "EMPLOYEE",
+        phone: `+91-98300-000${String(124 + index).padStart(3, "0")}`,
+        address: { city: "Kolkata", state: "West Bengal", country: "India" },
+        designation: "Processor / Production Management",
+        departmentId: prodDept!._id.toString(),
+        joiningDate: new Date(processor.joiningDate),
+        employmentStatus: "ACTIVE",
+        basicMonthlySalary: processor.salary,
+        allowances: [],
+        bankInfo: {
+          bankName: "HDFC Bank",
+          accountHolderName: processor.fullName,
+          accountNumber: processor.accountNumber,
+          routingOrIfsc: "HDFC0000123",
+          paymentMethod: "BANK_TRANSFER",
+        },
+      },
+      actor
+    );
+    processors.push(created);
   }
 
   const kutub = khakaArtists[0]!;
@@ -502,6 +567,14 @@ async function runSeed() {
       description: "Public holiday",
     },
     {
+      name: "Republic Day",
+      date: `${year}-01-26`,
+      year,
+      type: "NATIONAL",
+      isPaid: true,
+      description: "National holiday",
+    },
+    {
       name: "Company Foundation Day",
       date: `${year}-05-15`,
       year,
@@ -510,8 +583,8 @@ async function runSeed() {
       description: "Annual amer-porichoi embroidery studio celebration",
     },
     {
-      name: "Victory Day",
-      date: `${year}-12-16`,
+      name: "Independence Day",
+      date: `${year}-08-15`,
       year,
       type: "NATIONAL",
       isPaid: true,
@@ -531,7 +604,7 @@ async function runSeed() {
     {
       title: "Welcome to amer-porichoi Embroidery HRMS",
       content:
-        "Khaka artists and studio team: please check in via the Employee Self-Service portal at the start of your shift and review the holiday calendar for upcoming dates.",
+        "Kolkata studio team: default duty is 10:00-18:00, designers work 11:00-19:00, and Saturday duty is 6-7 hours (less than 6 hours is marked late). Please check in via the Employee Self-Service portal at the start of your shift.",
       priority: "IMPORTANT",
       isPinned: true,
       createdBy: adminSignUp.user.id,
@@ -553,45 +626,81 @@ async function runSeed() {
     ...khakaArtists,
     ...digitizers,
     ...designers,
+    ...processors,
   ];
-  for (let offset = 1; offset <= 7; offset += 1) {
+
+  const recentDates: string[] = [];
+  for (let offset = 1; offset <= 12 && recentDates.length < 7; offset += 1) {
     const d = new Date(Date.now() - offset * 86400_000);
     const dateStr = formatDateInTimeZone(d, settings.timezone);
-    const day = d.getUTCDay();
-    if (day === 0 || day === 6) continue;
+    if (getDayOfWeekFromDateString(dateStr) === 0) continue;
+    recentDates.push(dateStr);
+  }
+  const weekdayDates = recentDates.filter(
+    (dateStr) => getDayOfWeekFromDateString(dateStr) !== 6
+  );
+  const kutubOtDate = weekdayDates[0] ?? recentDates[0]!;
+  const amitLateDate = weekdayDates[1] ?? recentDates[1] ?? recentDates[0]!;
+
+  const minutesToHHMM = (minutes: number) =>
+    `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(
+      minutes % 60
+    ).padStart(2, "0")}`;
+
+  for (const dateStr of recentDates) {
+    const day = getDayOfWeekFromDateString(dateStr);
 
     for (const emp of employees) {
-      const checkIn = new Date(`${dateStr}T03:05:00.000Z`);
+      const shiftStart = parseHHMMToMinutes(emp.shift.startTime);
+      const shiftEnd = parseHHMMToMinutes(emp.shift.endTime);
       const isKutubOt =
-        emp._id.toString() === kutub._id.toString() && offset === 2;
-      const checkOut = new Date(
-        `${dateStr}T${isKutubOt ? "13:30" : "12:00"}:00.000Z`
-      );
+        emp._id.toString() === kutub._id.toString() && dateStr === kutubOtDate;
       const isAmitLate =
-        emp._id.toString() === amit._id.toString() && offset === 1;
-      const actualCheckIn = isAmitLate
-        ? new Date(`${dateStr}T03:35:00.000Z`)
-        : checkIn;
+        emp._id.toString() === amit._id.toString() && dateStr === amitLateDate;
+
+      const checkInMinutes = shiftStart + (isAmitLate ? 35 : 5);
+      const checkOutMinutes = isKutubOt
+        ? shiftEnd + 150
+        : day === 6
+          ? shiftStart + 420
+          : shiftEnd;
+
+      const actualCheckIn = zonedDateTimeToUtc(
+        dateStr,
+        minutesToHHMM(checkInMinutes),
+        settings.timezone
+      );
+      const checkOut = zonedDateTimeToUtc(
+        dateStr,
+        minutesToHHMM(checkOutMinutes),
+        settings.timezone
+      );
+
+      const metrics = computeAttendanceMetrics({
+        checkInTime: actualCheckIn,
+        checkOutTime: checkOut,
+        employee: emp,
+        timeZone: settings.timezone,
+        gracePeriodMinutes: settings.attendancePolicy.gracePeriodMinutes,
+        halfDayThresholdMinutes: settings.attendancePolicy.halfDayThresholdMinutes,
+        overtimeEnabled: settings.overtimePolicy.enabled,
+        minOvertimeMinutes: settings.overtimePolicy.minOvertimeMinutes,
+      });
 
       const att = await AttendanceModel.create({
         employeeId: emp._id,
         date: dateStr,
         checkInTime: actualCheckIn,
         checkOutTime: checkOut,
-        totalWorkingMinutes: isKutubOt ? 625 : isAmitLate ? 505 : 535,
-        lateMinutes: isAmitLate ? 35 : 0,
-        isLate: isAmitLate,
-        earlyDepartureMinutes: 0,
-        overtimeMinutes: isKutubOt ? 145 : 0,
-        status: "PRESENT",
+        ...metrics,
         markedBy: "SELF",
         checkInLocation:
           emp._id.toString() === kutub._id.toString()
             ? {
-                lat: 23.7461,
-                lng: 90.3742,
+                lat: 22.5726,
+                lng: 88.3639,
                 accuracy: 15,
-                address: "amer-porichoi Khaka Studio, Dhanmondi, Dhaka",
+                address: "amer-porichoi Khaka Studio, Kolkata, West Bengal",
                 consentVerified: true,
               }
             : undefined,
@@ -602,7 +711,7 @@ async function runSeed() {
           employeeId: emp._id,
           attendanceId: att._id,
           date: dateStr,
-          calculatedMinutes: 145,
+          calculatedMinutes: metrics.overtimeMinutes,
           approvedMinutes: 120,
           hourlyRateSnapshot: 187.5,
           rateMultiplier: 1.5,
@@ -643,6 +752,11 @@ async function runSeed() {
   for (const designer of designers) {
     console.log(
       `  Designer    : ${designer.fullName.padEnd(10)} ${designer.email} / Employee@12345`
+    );
+  }
+  for (const processor of processors) {
+    console.log(
+      `  Processor   : ${processor.fullName.padEnd(10)} ${processor.email} / Employee@12345`
     );
   }
 
