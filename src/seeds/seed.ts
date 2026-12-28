@@ -14,6 +14,10 @@ import {
   SalaryStructureModel,
   UserModel,
 } from "../models/index.js";
+import {
+  getDec2026AttendanceTimes,
+  DEC_2026_ATTENDANCE_DATES,
+} from "./attendance-dec-2026.js";
 import { computeAttendanceMetrics } from "../services/attendance.service.js";
 import { createEmployeeWithAccount } from "../services/employee.service.js";
 import { generateMonthlyPayroll } from "../services/payroll.service.js";
@@ -721,6 +725,37 @@ async function runSeed() {
           reviewedAt: new Date(),
         });
       }
+    }
+  }
+
+  console.log("[Seed] Creating December 1-5, 2026 project attendance...");
+  for (const dateStr of DEC_2026_ATTENDANCE_DATES) {
+    for (const emp of employees) {
+      const { checkInTime, checkOutTime } = getDec2026AttendanceTimes(
+        emp,
+        dateStr,
+        settings.timezone
+      );
+
+      const metrics = computeAttendanceMetrics({
+        checkInTime,
+        checkOutTime,
+        employee: emp,
+        timeZone: settings.timezone,
+        gracePeriodMinutes: settings.attendancePolicy.gracePeriodMinutes,
+        halfDayThresholdMinutes: settings.attendancePolicy.halfDayThresholdMinutes,
+        overtimeEnabled: settings.overtimePolicy.enabled,
+        minOvertimeMinutes: settings.overtimePolicy.minOvertimeMinutes,
+      });
+
+      await AttendanceModel.create({
+        employeeId: emp._id,
+        date: dateStr,
+        checkInTime,
+        checkOutTime,
+        ...metrics,
+        markedBy: "SELF",
+      });
     }
   }
 
