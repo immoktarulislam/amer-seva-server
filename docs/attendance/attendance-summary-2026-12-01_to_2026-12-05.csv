@@ -1,0 +1,181 @@
+employeeCode,employeeName,department,designation,date,day,shiftName,shiftStart,shiftEnd,checkIn,checkOut,workedMinutes,workedHours,status,isLate,lateMinutes,earlyDepartureMinutes,overtimeMinutes
+AP-1001,Aarav Rahman,Management,Founder & Managing Director,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1002,Nadia Karim,Human Resources & Admin,HR & Admin Manager,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1003,Kutub,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1004,Amit,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1005,Hanif,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1006,Akram,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1007,Asgar,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1008,Sajahan,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1009,Moktarul,Embroidery Production,Embroidery Digitizer,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1010,Sazid,Embroidery Production,Embroidery Digitizer,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1011,Joshim,Embroidery Production,Embroidery Digitizer,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1012,Viky,Embroidery Production,Embroidery Digitizer,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1013,Srikant,Embroidery Production,Embroidery Digitizer,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1014,Nadeem,Embroidery Production,Embroidery Digitizer,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1015,Makibur,Embroidery Production,Embroidery Digitizer,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1016,Rizwan,Embroidery Production,Embroidery Digitizer,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1017,Biswajit,Embroidery Production,Embroidery Digitizer,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1018,Ratan,Embroidery Production,Embroidery Digitizer,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1019,Saikat,Fashion Design & Merchandising,Fashion Designer,2026-12-01,Tue,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1020,Puja,Fashion Design & Merchandising,Fashion Designer,2026-12-01,Tue,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1021,Rekha,Fashion Design & Merchandising,Fashion Designer,2026-12-01,Tue,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1022,Bhavika,Fashion Design & Merchandising,Fashion Designer,2026-12-01,Tue,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1023,Suvaam,Fashion Design & Merchandising,Fashion Designer,2026-12-01,Tue,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1024,Sabir,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1025,Kabir,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1026,Rabi,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1027,Manna,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1028,Abir,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1029,Khalil,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1030,Soumen,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1031,Nadia,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1032,Sabira,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1033,Rajibul,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1034,Akib,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1035,Pinki,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1036,Titi,Production Management,Processor / Production Management,2026-12-01,Tue,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1001,Aarav Rahman,Management,Founder & Managing Director,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1002,Nadia Karim,Human Resources & Admin,HR & Admin Manager,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1003,Kutub,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1004,Amit,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-02,Wed,General Shift,10:00,18:00,10:35,18:02,447,7.45,PRESENT,true,35,0,0
+AP-1005,Hanif,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1006,Akram,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1007,Asgar,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1008,Sajahan,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1009,Moktarul,Embroidery Production,Embroidery Digitizer,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1010,Sazid,Embroidery Production,Embroidery Digitizer,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1011,Joshim,Embroidery Production,Embroidery Digitizer,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1012,Viky,Embroidery Production,Embroidery Digitizer,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1013,Srikant,Embroidery Production,Embroidery Digitizer,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1014,Nadeem,Embroidery Production,Embroidery Digitizer,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1015,Makibur,Embroidery Production,Embroidery Digitizer,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1016,Rizwan,Embroidery Production,Embroidery Digitizer,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1017,Biswajit,Embroidery Production,Embroidery Digitizer,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1018,Ratan,Embroidery Production,Embroidery Digitizer,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1019,Saikat,Fashion Design & Merchandising,Fashion Designer,2026-12-02,Wed,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1020,Puja,Fashion Design & Merchandising,Fashion Designer,2026-12-02,Wed,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1021,Rekha,Fashion Design & Merchandising,Fashion Designer,2026-12-02,Wed,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1022,Bhavika,Fashion Design & Merchandising,Fashion Designer,2026-12-02,Wed,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1023,Suvaam,Fashion Design & Merchandising,Fashion Designer,2026-12-02,Wed,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1024,Sabir,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1025,Kabir,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1026,Rabi,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1027,Manna,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1028,Abir,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1029,Khalil,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1030,Soumen,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1031,Nadia,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1032,Sabira,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1033,Rajibul,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1034,Akib,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1035,Pinki,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1036,Titi,Production Management,Processor / Production Management,2026-12-02,Wed,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1001,Aarav Rahman,Management,Founder & Managing Director,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1002,Nadia Karim,Human Resources & Admin,HR & Admin Manager,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1003,Kutub,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1004,Amit,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1005,Hanif,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1006,Akram,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1007,Asgar,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1008,Sajahan,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1009,Moktarul,Embroidery Production,Embroidery Digitizer,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1010,Sazid,Embroidery Production,Embroidery Digitizer,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1011,Joshim,Embroidery Production,Embroidery Digitizer,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1012,Viky,Embroidery Production,Embroidery Digitizer,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1013,Srikant,Embroidery Production,Embroidery Digitizer,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1014,Nadeem,Embroidery Production,Embroidery Digitizer,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1015,Makibur,Embroidery Production,Embroidery Digitizer,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1016,Rizwan,Embroidery Production,Embroidery Digitizer,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1017,Biswajit,Embroidery Production,Embroidery Digitizer,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1018,Ratan,Embroidery Production,Embroidery Digitizer,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1019,Saikat,Fashion Design & Merchandising,Fashion Designer,2026-12-03,Thu,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1020,Puja,Fashion Design & Merchandising,Fashion Designer,2026-12-03,Thu,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1021,Rekha,Fashion Design & Merchandising,Fashion Designer,2026-12-03,Thu,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1022,Bhavika,Fashion Design & Merchandising,Fashion Designer,2026-12-03,Thu,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1023,Suvaam,Fashion Design & Merchandising,Fashion Designer,2026-12-03,Thu,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1024,Sabir,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1025,Kabir,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1026,Rabi,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1027,Manna,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1028,Abir,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1029,Khalil,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1030,Soumen,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1031,Nadia,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1032,Sabira,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1033,Rajibul,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1034,Akib,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1035,Pinki,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1036,Titi,Production Management,Processor / Production Management,2026-12-03,Thu,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1001,Aarav Rahman,Management,Founder & Managing Director,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1002,Nadia Karim,Human Resources & Admin,HR & Admin Manager,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1003,Kutub,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1004,Amit,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1005,Hanif,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1006,Akram,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1007,Asgar,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1008,Sajahan,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1009,Moktarul,Embroidery Production,Embroidery Digitizer,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1010,Sazid,Embroidery Production,Embroidery Digitizer,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1011,Joshim,Embroidery Production,Embroidery Digitizer,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1012,Viky,Embroidery Production,Embroidery Digitizer,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1013,Srikant,Embroidery Production,Embroidery Digitizer,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1014,Nadeem,Embroidery Production,Embroidery Digitizer,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1015,Makibur,Embroidery Production,Embroidery Digitizer,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1016,Rizwan,Embroidery Production,Embroidery Digitizer,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1017,Biswajit,Embroidery Production,Embroidery Digitizer,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1018,Ratan,Embroidery Production,Embroidery Digitizer,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1019,Saikat,Fashion Design & Merchandising,Fashion Designer,2026-12-04,Fri,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1020,Puja,Fashion Design & Merchandising,Fashion Designer,2026-12-04,Fri,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1021,Rekha,Fashion Design & Merchandising,Fashion Designer,2026-12-04,Fri,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1022,Bhavika,Fashion Design & Merchandising,Fashion Designer,2026-12-04,Fri,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1023,Suvaam,Fashion Design & Merchandising,Fashion Designer,2026-12-04,Fri,Designer Shift,11:00,19:00,10:58,19:02,484,8.07,PRESENT,false,0,0,0
+AP-1024,Sabir,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1025,Kabir,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1026,Rabi,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1027,Manna,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1028,Abir,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1029,Khalil,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1030,Soumen,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1031,Nadia,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1032,Sabira,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1033,Rajibul,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1034,Akib,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1035,Pinki,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1036,Titi,Production Management,Processor / Production Management,2026-12-04,Fri,General Shift,10:00,18:00,09:58,18:02,484,8.07,PRESENT,false,0,0,0
+AP-1001,Aarav Rahman,Management,Founder & Managing Director,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1002,Nadia Karim,Human Resources & Admin,HR & Admin Manager,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1003,Kutub,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1004,Amit,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1005,Hanif,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1006,Akram,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1007,Asgar,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1008,Sajahan,Khaka & Sketch Studio,Sketcher / Khaka Artist,2026-12-05,Sat,General Shift,10:00,18:00,10:00,15:30,330,5.50,PRESENT,true,30,30,0
+AP-1009,Moktarul,Embroidery Production,Embroidery Digitizer,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1010,Sazid,Embroidery Production,Embroidery Digitizer,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1011,Joshim,Embroidery Production,Embroidery Digitizer,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1012,Viky,Embroidery Production,Embroidery Digitizer,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1013,Srikant,Embroidery Production,Embroidery Digitizer,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1014,Nadeem,Embroidery Production,Embroidery Digitizer,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1015,Makibur,Embroidery Production,Embroidery Digitizer,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1016,Rizwan,Embroidery Production,Embroidery Digitizer,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1017,Biswajit,Embroidery Production,Embroidery Digitizer,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1018,Ratan,Embroidery Production,Embroidery Digitizer,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1019,Saikat,Fashion Design & Merchandising,Fashion Designer,2026-12-05,Sat,Designer Shift,11:00,19:00,10:58,17:02,364,6.07,PRESENT,false,0,0,0
+AP-1020,Puja,Fashion Design & Merchandising,Fashion Designer,2026-12-05,Sat,Designer Shift,11:00,19:00,10:58,17:02,364,6.07,PRESENT,false,0,0,0
+AP-1021,Rekha,Fashion Design & Merchandising,Fashion Designer,2026-12-05,Sat,Designer Shift,11:00,19:00,10:58,17:02,364,6.07,PRESENT,false,0,0,0
+AP-1022,Bhavika,Fashion Design & Merchandising,Fashion Designer,2026-12-05,Sat,Designer Shift,11:00,19:00,10:58,17:02,364,6.07,PRESENT,false,0,0,0
+AP-1023,Suvaam,Fashion Design & Merchandising,Fashion Designer,2026-12-05,Sat,Designer Shift,11:00,19:00,10:58,17:02,364,6.07,PRESENT,false,0,0,0
+AP-1024,Sabir,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1025,Kabir,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1026,Rabi,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1027,Manna,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1028,Abir,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1029,Khalil,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1030,Soumen,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1031,Nadia,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1032,Sabira,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1033,Rajibul,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1034,Akib,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1035,Pinki,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
+AP-1036,Titi,Production Management,Processor / Production Management,2026-12-05,Sat,General Shift,10:00,18:00,09:58,16:02,364,6.07,PRESENT,false,0,0,0
